@@ -8,11 +8,14 @@ This repository specifies an enterprise Knowledge Hub.
 - Raw sources are evidence; verified claims and decisions are canonical knowledge.
 - Summaries and PRDs are derived artifacts, not independent sources of truth.
 - Every generated statement must preserve provenance.
+- Never silently overwrite a verified claim or decision; create an auditable change record.
 - Inferred relationships cannot become blocking checks until verified or approved by rule.
 - Every change to a PRD, skill, agent, or code path must trigger the relevant evaluation suite.
 - Never bypass source-system permissions.
 - Prefer text-first, reviewable artifacts and deterministic checks.
 - Mark uncertainty explicitly. Do not silently resolve conflicting sources.
+- Keep temporary task artifacts under `work/<task-id>/`; promote only durable claims and decisions into the wiki.
+- Treat daily and weekly knowledge-maintenance cadences as part of the product, not optional administration.
 
 ## Change discipline
 
