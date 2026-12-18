@@ -35,6 +35,22 @@ In addition to claim properties, a decision records:
 
 A non-canonical view generated exclusively from selected claims and decisions. A summary must record its inputs and become stale whenever an input changes.
 
+## Change history
+
+Claims and decisions are never overwritten without an auditable change record. Each accepted change records:
+
+- previous and new versions;
+- author and approver;
+- reason for change;
+- source evidence or triggering work item;
+- changed dimensions;
+- impact manifest;
+- dispositions for affected objects;
+- evaluation result;
+- timestamp and effective date.
+
+The current object may contain a compact `revision` reference, while the complete immutable record lives under `history/YYYY/MM/`. Git history is supporting evidence, not the only audit store, because enterprise deployments may use storage other than Git.
+
 ## Lifecycle
 
 ```text
