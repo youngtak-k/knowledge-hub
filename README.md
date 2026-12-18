@@ -1,115 +1,70 @@
-# ObjectOS
+# Knowledge Hub
 
-**The Engineering Context Layer between human intent and reliable physical realization.**
+> Working title. The repository will be renamed after the final product name is chosen.
 
-ObjectOS is a common language that humans, AI agents, and manufacturing systems can all reason over. It does not replace mathematical solvers or physics engines — it provides structured engineering context that enables AI agents to formulate better problems, invoke the appropriate computational tools, and preserve verified knowledge across design iterations.
+Knowledge Hub is an enterprise knowledge system that turns internal raw sources into a verified, change-aware wiki and connects that knowledge to the codebase.
 
----
+It is not a vector-search or chatbot project. Its core is:
 
-## What ObjectOS Is Not
+1. strong-LLM refinement from raw sources into atomic claims and decisions;
+2. human verification of the initial wiki;
+3. explicit relationships between knowledge objects;
+4. deterministic impact checks when knowledge or code changes; and
+5. continuous evaluation of documents, skills, agents, and code.
 
-- Not a CAD application
-- Not a slicer
-- Not a simulation engine
-- Not a note-taking app
-- Not another documentation system
+## Product surfaces
 
-ObjectOS is the engineering context layer **between** these tools.
+### Document Hub
 
----
+For Product Managers, Business Analysts, Operations Managers, and QA.
 
-## The Core Loop
+- Ingests permitted internal sources.
+- Builds a canonical wiki of verified claims and decisions.
+- Produces summaries and PRDs as derived artifacts.
+- Detects conflicts, superseded knowledge, and stale downstream documents.
+- Blocks publication while required impact reviews remain unresolved.
 
-```
-Human Intent
-     │
-     ▼
-ObjectOS (design.md)
-     │
-     ├── LLM
-     ├── Python / SymPy
-     └── CAD
-          │
-          ▼
-     Simulation (optional)
-          │
-          ▼
-     Bambu Lab Printer
-          │
-          ▼
-     Physical Prototype
-          │
-          ▼
-     Measurements
-          │
-          ▼
-ObjectOS Knowledge Update
-```
+### Codebase Hub
 
----
+For Engineering and QA.
 
-## The Product
+- Treats source code, tests, and configuration as canonical.
+- Extracts code symbols and dependency relationships.
+- Connects requirements, acceptance criteria, tests, and implementation.
+- Triggers an appropriate evaluation plan on every code change.
 
-The product is not the specification. The product is a demonstrably better engineering workflow.
+## Core loop
 
-ObjectOS succeeds when:
-- An AI agent can improve a design **without violating critical engineering constraints**
-- A new engineer (human or AI) can understand a project **without talking to its original author**
-- A design can be reproduced **from the repository alone**
-- Each iteration becomes measurably better **because previous knowledge is preserved**
-
----
-
-## Repository Structure
-
-```
-3d-object-os/
-├── README.md
-├── docs/
-│   ├── charter.md          — project charter and vision
-│   ├── roadmap.md          — phase-by-phase development plan
-│   └── philosophy.md       — design principles
-├── spec/
-│   ├── design-schema.md    — ObjectOS field definitions
-│   ├── contracts.md        — engineering contract specification
-│   └── ontology.md         — constraint and decision type taxonomy
-├── projects/
-│   └── clock-hanger/       — first reference project
-│       ├── design.md       — engineering context (primary artifact)
-│       ├── cad/
-│       ├── scripts/
-│       ├── prints/
-│       ├── photos/
-│       └── measurements/
-├── harness/
-│   ├── benchmarks/
-│   ├── evaluations/
-│   ├── metrics/
-│   └── reports/
-└── shared/
-    ├── printer/            — Bambu Lab configuration
-    ├── materials/          — material property database
-    └── guidelines/         — shared engineering rules
+```text
+Raw sources
+  -> corpus inventory and permissions
+  -> claim/decision extraction
+  -> consolidation and relationship classification
+  -> human verification
+  -> verified wiki
+  -> PRD / skill / agent / code
+  -> impact analysis and evaluation
+  -> approved change
 ```
 
----
+## Retrieval policy
 
-## Phases
+The initial design deliberately excludes embeddings and vector databases.
 
-| Phase | Goal | Status |
-|-------|------|--------|
-| 0 | Learn the medium — calibrate printer, establish workflow | Planned |
-| 1 | Build real products — complete several engineering projects | Planned |
-| 2 | Discover the specification — extract recurring patterns into ObjectOS schema | Planned |
-| 3 | Evaluate AI — measure whether ObjectOS improves engineering quality | Planned |
-| 4 | Iterate the standard — refine schema from real engineering experience | Planned |
+Knowledge access uses source-native search, full-text/BM25 search, exact identifiers, metadata, entity indexes, graph traversal, code-symbol analysis, and iterative LLM reading.
 
----
+## Repository map
 
-## Quick Start
+- [Product definition](docs/product-definition.md)
+- [Architecture](docs/architecture.md)
+- [Knowledge model](docs/knowledge-model.md)
+- [Initial wiki pipeline](docs/initial-wiki-pipeline.md)
+- [Change-impact checks](docs/change-impact.md)
+- [Evaluation system](docs/evaluation.md)
+- [Roadmap](docs/roadmap.md)
+- [Feature A example](examples/feature-a/knowledge.yaml)
+- [Machine-readable schemas](schemas)
 
-To understand a project, read its `design.md`. That file is the engineering context — intent, constraints, decisions, and evidence.
+## Current status
 
-To run computations, see `design.md → interfaces → scripts`.
-
-To understand the specification itself, read `spec/design-schema.md`.
+Architecture baseline. No production implementation has been selected yet.

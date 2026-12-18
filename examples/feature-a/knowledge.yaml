@@ -1,0 +1,51 @@
+claims:
+  - id: CLM-FEATURE-A-001
+    type: claim
+    statement: Feature A is available only to Premium-plan users.
+    scope:
+      product: security-app
+      feature: feature-a
+    status: verified
+    owner: product-team
+    valid_from: 2026-10-01
+    valid_to: null
+    evidence:
+      - source: product-plan-v3
+        locator: "#feature-a-eligibility"
+    version: 1
+
+decisions:
+  - id: DEC-FEATURE-A-004
+    type: decision
+    statement: Feature A will launch as part of the Premium plan.
+    scope:
+      product: security-app
+      feature: feature-a
+    status: verified
+    owner: product-team
+    decided_at: 2026-10-05
+    decided_by:
+      - product-director
+    rationale:
+      - Free-plan conversion impact
+      - Vendor cost per active user
+    alternatives_rejected:
+      - Free for all users
+      - Standalone add-on
+    evidence:
+      - source: steering-committee-2026-10-05
+        locator: "#decision-3"
+    version: 1
+
+relationships:
+  - id: REL-FEATURE-A-001
+    source: CLM-FEATURE-A-001
+    target: DEC-FEATURE-A-004
+    relation: derived_from
+    scope:
+      feature: feature-a
+    evidence_level: declared
+    status: verified
+    enforcement: block
+    rationale: Eligibility claim must remain aligned with the approved packaging decision.
+    approved_by: product-owner

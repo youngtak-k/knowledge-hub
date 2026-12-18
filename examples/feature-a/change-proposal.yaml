@@ -1,0 +1,18 @@
+id: CHG-FEATURE-A-012
+subject: CLM-FEATURE-A-001
+before:
+  eligibility: premium-only
+after:
+  eligibility: all-paid-plans
+change_dimensions:
+  - eligibility
+  - packaging
+rationale: Expand adoption while retaining paid-plan economics.
+proposer: product-manager
+effective_date: null
+status: impact_review
+impact_manifest:
+  - DEC-FEATURE-A-004
+  - PRD-FEATURE-A-001
+  - TEST-FEATURE-A-ELIGIBILITY
+  - FAQ-FEATURE-A-001

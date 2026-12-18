@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-hub.local/schemas/relationship.schema.json",
+  "title": "Knowledge relationship",
+  "type": "object",
+  "required": ["id", "source", "target", "relation", "evidence_level", "status", "enforcement"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^REL-[A-Z0-9-]+$"},
+    "source": {"type": "string"},
+    "target": {"type": "string"},
+    "relation": {
+      "enum": ["supports", "contradicts", "supersedes", "depends_on", "constrained_by", "derived_from", "affects", "implements", "verified_by", "summarized_by", "unrelated"]
+    },
+    "scope": {"type": "object"},
+    "evidence_level": {"enum": ["declared", "observed", "inferred", "rejected"]},
+    "status": {"enum": ["proposed", "verified", "rejected", "expired"]},
+    "enforcement": {"enum": ["block", "warn", "suggest", "none"]},
+    "rationale": {"type": "string"},
+    "approved_by": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"enforcement": {"const": "block"}}},
+      "then": {
+        "properties": {
+          "evidence_level": {"enum": ["declared", "observed"]},
+          "status": {"const": "verified"}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
