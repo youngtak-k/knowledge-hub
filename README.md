@@ -1,7 +1,5 @@
 # Knowledge Hub
 
-> Working title. The repository will be renamed after the final product name is chosen.
-
 Knowledge Hub is an enterprise knowledge system that turns internal raw sources into a verified, change-aware wiki and connects that knowledge to the codebase.
 
 It is not a vector-search or chatbot project. Its core is:
@@ -23,6 +21,7 @@ For Product Managers, Business Analysts, Operations Managers, and QA.
 - Produces summaries and PRDs as derived artifacts.
 - Detects conflicts, superseded knowledge, and stale downstream documents.
 - Blocks publication while required impact reviews remain unresolved.
+- Uses daily and weekly operating cadences to keep the wiki current.
 
 ### Codebase Hub
 
@@ -60,9 +59,14 @@ Knowledge access uses source-native search, full-text/BM25 search, exact identif
 - [Knowledge model](docs/knowledge-model.md)
 - [Initial wiki pipeline](docs/initial-wiki-pipeline.md)
 - [Change-impact checks](docs/change-impact.md)
+- [Knowledge operations](docs/operations.md)
+- [Change history](docs/change-history.md)
+- [Project workspace](docs/project-workspace.md)
 - [Evaluation system](docs/evaluation.md)
 - [Roadmap](docs/roadmap.md)
 - [Feature A example](examples/feature-a/knowledge.yaml)
+- [Knowledge change ledger](history/README.md)
+- [Task workspace](work/README.md)
 - [Machine-readable schemas](schemas)
 
 ## Current status
