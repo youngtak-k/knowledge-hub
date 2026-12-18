@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-hub.local/schemas/change-record.schema.json",
+  "title": "Knowledge change record",
+  "type": "object",
+  "required": [
+    "id", "target", "from_version", "to_version", "reason",
+    "changed_dimensions", "author", "status", "created_at"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^KCH-[0-9]{4}-[0-9]{5,}$"},
+    "target": {"type": "string"},
+    "from_version": {"type": "integer", "minimum": 1},
+    "to_version": {"type": "integer", "minimum": 2},
+    "before": {},
+    "after": {},
+    "changed_dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "reason": {"type": "string", "minLength": 1},
+    "trigger": {"type": ["string", "null"]},
+    "author": {"type": "string", "minLength": 1},
+    "reviewers": {"type": "array", "items": {"type": "string"}},
+    "approved_by": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "work_item": {"type": ["string", "null"]},
+    "impact_manifest": {"type": "array", "items": {"type": "string"}},
+    "eval_result": {"type": ["string", "null"]},
+    "status": {"enum": ["proposed", "approved", "rejected", "superseded", "rolled_back"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "effective_at": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "approved"}}},
+      "then": {"required": ["approved_by", "impact_manifest", "eval_result"]}
+    }
+  ],
+  "additionalProperties": true
+}
