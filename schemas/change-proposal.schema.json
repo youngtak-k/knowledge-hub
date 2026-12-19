@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://knowledge-hub.local/schemas/change-proposal.schema.json",
+  "title": "Change proposal",
+  "type": "object",
+  "required": ["id", "subject", "before", "after", "change_dimensions", "rationale", "proposer", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CHG-[A-Z0-9-]+$"},
+    "subject": {"type": "string"},
+    "before": {},
+    "after": {},
+    "change_dimensions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "rationale": {"type": "string", "minLength": 1},
+    "proposer": {"type": "string", "minLength": 1},
+    "effective_date": {"type": ["string", "null"], "format": "date"},
+    "status": {"enum": ["draft", "impact_review", "blocked", "approved", "rejected", "implemented"]},
+    "impact_manifest": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
