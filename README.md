@@ -16,7 +16,7 @@ We’re building Knowledge Hub around an open core that teams can inspect, test 
 
 ## Enterprise
 
-Enterprise development is private.
+Knowledge Hub Enterprise builds on the open core through proprietary research and development, with a focus on organizational complexity, intelligence, and scale.
 
 ## Product surfaces
 
