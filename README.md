@@ -10,6 +10,12 @@ It is not a vector-search or chatbot project. Its core is:
 4. deterministic impact checks when knowledge or code changes; and
 5. continuous evaluation of documents, skills, agents, and code.
 
+## What stays open
+
+This project follows a research-first approach. The public repository contains the Knowledge Hub architecture, schemas, templates and examples. We plan to keep the core implementation and development benchmarks open so teams can reproduce results and use the core independently.
+
+We keep advanced implementations and the features we intend to commercialize in a separate private repository. We may offer those features through an open-core model after validation. Paid features and pricing have yet to be finalized.
+
 ## Product surfaces
 
 ### Document Hub
