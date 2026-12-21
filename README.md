@@ -10,11 +10,13 @@ It is not a vector-search or chatbot project. Its core is:
 4. deterministic impact checks when knowledge or code changes; and
 5. continuous evaluation of documents, skills, agents, and code.
 
-## Open core and enterprise roadmap
+## Open core
 
 We’re building Knowledge Hub around an open core that teams can inspect, test and extend. The public schemas and examples let you explore how a product decision connects to requirements, code and tests. As the research progresses, we plan to publish a reference implementation and reproducible benchmarks.
 
-For organizations coordinating changes across teams, we’re exploring commercial extensions developed separately from the public core. One goal is to help a release owner see which teams need to review a change, which approvals are outstanding and what evidence supports the release. These capabilities are in the research phase.
+## Enterprise
+
+Enterprise development is private.
 
 ## Product surfaces
 
