@@ -20,9 +20,9 @@ Knowledge Hub Enterprise builds on the open core through proprietary research an
 
 ## Product surfaces
 
-### Document Hub
+Product Managers (PdM), Project Managers (PjM), Business Analysts (BA), Designers, Ops Managers, Engineers and QA use the same two hubs. Project management is a workflow shared by these users. A PjM can trace a changed decision to delivery dependencies and record the revised plan in [the task workspace](docs/project-workspace.md).
 
-For Product Managers, Business Analysts, Operations Managers, and QA.
+### Document Hub
 
 - Ingests permitted internal sources.
 - Builds a canonical wiki of verified claims and decisions.
@@ -33,7 +33,7 @@ For Product Managers, Business Analysts, Operations Managers, and QA.
 
 ### Codebase Hub
 
-For Engineering and QA.
+Engineers and QA maintain implementation and test evidence. Other users can follow links to permitted evidence.
 
 - Treats source code, tests, and configuration as canonical.
 - Extracts code symbols and dependency relationships.
@@ -59,6 +59,10 @@ Raw sources
 The initial design deliberately excludes embeddings and vector databases.
 
 Knowledge access uses source-native search, full-text/BM25 search, exact identifiers, metadata, entity indexes, graph traversal, code-symbol analysis, and iterative LLM reading.
+
+### Deterministic hop search (proposed)
+
+Given a stable ID, revision, access scope, edge types, direction and hop limit, traverse declared links breadth-first. Check access before expanding each node. Visit each ID once, sort ties by ID and return the shortest path with its relationship labels. Derive reverse links from the same records. Only verified or rule-approved dependencies can block a change.
 
 ## Repository map
 
