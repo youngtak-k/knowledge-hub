@@ -10,11 +10,11 @@ It is not a vector-search or chatbot project. Its core is:
 4. deterministic impact checks when knowledge or code changes; and
 5. continuous evaluation of documents, skills, agents, and code.
 
-## What stays open
+## Open core and enterprise roadmap
 
-This project follows a research-first approach. The public repository contains the Knowledge Hub architecture, schemas, templates and examples. We plan to keep the core implementation and development benchmarks open so teams can reproduce results and use the core independently.
+We’re building Knowledge Hub around an open core that teams can inspect, test and extend. The public schemas and examples let you explore how a product decision connects to requirements, code and tests. As the research progresses, we plan to publish a reference implementation and reproducible benchmarks.
 
-We keep advanced implementations and the features we intend to commercialize in a separate private repository. We may offer those features through an open-core model after validation. Paid features and pricing have yet to be finalized.
+For organizations coordinating changes across teams, we’re exploring commercial extensions developed separately from the public core. One goal is to help a release owner see which teams need to review a change, which approvals are outstanding and what evidence supports the release. These capabilities are in the research phase.
 
 ## Product surfaces
 
